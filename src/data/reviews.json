@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Ivan Gerez",
+    "comment": "Muy recomendable.Buena atención, trabaja con honestidad y se nota que le pone dedicación a lo que hace. En mi caso, colocó mi Smart TV en la pared y realizó limpiezas en mi PC. Todo impecable y con mucho cuidado. Si buscan arreglar su PC o lo que fuera lo súper recomiendo un genio!",
+    "rating": 5,
+    "photo": "ivan_gerez.jpg",
+    "date": "Hace 6 meses"
+  },
+  {
+    "name": "fer1901",
+    "comment": "Recomiendo a Guillermo, es un profesional con una predisposición y honestidad que no es fácil de encontrar. Por fin dí con alguien de confianza que me arregle la compu.",
+    "rating": 5,
+    "photo": "fer1901.jpg",
+    "date": "Hace 3 meses"
+  },
+  {
+    "name": "Francisco Paolantonio",
+    "comment": "Excelente servicio el de Guille, le di dos compus, una para armado y otra para formateo y limpieza. Siempre me mantuvo actualizado de como iba con fotos y mensajes, además de que solucionó un problema que tenía de temperatura la segunda pc. Las dos pcs 10/10, súper recomendable.",
+    "rating": 5,
+    "photo": "francisco_paolantonio.jpg",
+    "date": "Hace 8 meses"
+  },
+  {
+    "name": "Fabio Lowisky",
+    "comment": "Servicio espectacular, muy atento, mandando fotos del progreso cosntantemente, la di una mañana y me la dio la misma noche, mas conforme imposible.",
+    "rating": 5,
+    "photo": "fabio_lowisky.jpg",
+    "date": "Hace un año"
+  },
+  {
+    "name": "Emilia Casares",
+    "comment": "Excelente Guillermo! Me ayudó muchísimo con el asesoramiento para que pueda comprarme una pc que responda, de manera óptima, a mis necesidades. No sólo me asesoró de manera telefónica, sino, que además se tomó el tiempo para enviarme audios y links con las opciones y lugares donde poder realizar la compra. Es notable, porque era la primera vez que hablaba con él y lo hizo con la mejor predisposición. Un crack!",
+    "rating": 5,
+    "photo": "emilia_casares.jpg",
+    "date": "Hace 8 meses"
+  },
+  {
+    "name": "Gero Yapur",
+    "comment": "Llegué caído, sin esperanzas y encontré una luz al final del túnel, Guille AKA guillotina, un guía para este camino sinuoso el cual con una antorcha me hizo llegar hasta la luz. Ahi se encontró el paraíso una 4090ti andando como caballo pura sangre por el bosque, 500 fps como media en todo lo que corría un verdadero nerverponi.",
+    "rating": 5,
+    "photo": "gero_yapur.jpg",
+    "date": "Hace 7 meses"
+  },
+  {
+    "name": "jope almonte",
+    "comment": "La verdad un lugar verdaderamente recomendado. Tengo una pc muy nueva y con componentes de última generación, eso conlleva a que no puedan solucionarme nunca nada o que me arranquen la cabeza con el precio. Desde que lo conocí a Guillermo todo eso fué cosa del paso, la verdad lo super recomiendo",
+    "rating": 5,
+    "photo": "jope_almonte.jpg",
+    "date": "Hace 10 meses"
+  },
+  {
+    "name": "Mauro Pajon Toscano",
+    "comment": "Excelente servicio, atención, y precio. Lleve mi computadora, que no funcionaba en lo absoluto, y me la dejó como nueva en tan solo un día. Además, se tomaba la molestia de explicarme, ya que no soy muy entendido del tema.Sin duda lo recomiendo!",
+    "rating": 5,
+    "photo": "mauro_pajon_toscano.jpg",
+    "date": "Hace un año"
+  },
+  {
+    "name": "Facundo Leiva",
+    "comment": "buena atencion, servicio y con precios acecibles... Muy confiable",
+    "rating": 5,
+    "photo": "facundo_leiva.jpg",
+    "date": "Hace 6 meses"
+  },
+  {
+    "name": "Agustin Salazar",
+    "comment": "Me salvo la pc, un trabajo excelente en todos los sentidos. 100% recomendado",
+    "rating": 5,
+    "photo": "agustin_salazar.jpg",
+    "date": "Hace un año"
+  }
+]

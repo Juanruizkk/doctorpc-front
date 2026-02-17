@@ -50,9 +50,9 @@ export default function HeroSection({ whatsappLink }: HeroSectionProps) {
                 size="lg"
                 variant="outline"
                 className="border-primary/30 hover:bg-primary/10 text-lg h-14 bg-transparent"
-                onClick={() => document.getElementById("productos")?.scrollIntoView({ behavior: "smooth" })}
+                onClick={() => document.getElementById("mis-trabajos")?.scrollIntoView({ behavior: "smooth" })}
               >
-                Ver Productos
+                Ver Mis Trabajos
               </Button>
             </div>
           </div>

@@ -1,122 +1,147 @@
-import { useState } from "react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Star, ChevronLeft, ChevronRight } from "lucide-react"
-import circuitos from "@/assets/circuito-morado.png"
+import { useEffect, useRef } from "react"
+import { Star } from "lucide-react"
+import gsap from "gsap"
 
 export interface Testimonial {
   name: string
   comment: string
   rating: number
+  photo: string
+  date: string
 }
 
 interface TestimonialsSectionProps {
   testimonials: Testimonial[]
 }
 
-export default function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
-  const [currentIndex, setCurrentIndex] = useState(0)
+// Import all review photos dynamically
+const photoModules = import.meta.glob("@/assets/reviews/*.jpg", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>
 
-  const goToPrevious = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
-    )
-  }
+function getPhoto(filename: string): string {
+  const key = `/src/assets/reviews/${filename}`
+  return photoModules[key] ?? ""
+}
 
-  const goToNext = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === testimonials.length - 1 ? 0 : prevIndex + 1
-    )
-  }
+function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
+  return (
+    <div className="flex-shrink-0 w-[340px] p-5 rounded-2xl bg-card/60 border border-border/50 backdrop-blur-sm flex flex-col gap-4">
+      <div className="flex gap-0.5">
+        {[...Array(testimonial.rating)].map((_, i) => (
+          <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+        ))}
+      </div>
+      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-5">
+        {testimonial.comment}
+      </p>
+      <div className="flex items-center gap-3 mt-auto pt-3 border-t border-border/30">
+        {getPhoto(testimonial.photo) ? (
+          <img
+            src={getPhoto(testimonial.photo)}
+            alt={testimonial.name}
+            className="w-9 h-9 rounded-full object-cover"
+          />
+        ) : (
+          <div className="w-9 h-9 rounded-full bg-primary/20 flex items-center justify-center text-sm font-semibold text-primary">
+            {testimonial.name.charAt(0).toUpperCase()}
+          </div>
+        )}
+        <div>
+          <p className="text-sm font-semibold text-foreground">{testimonial.name}</p>
+          {testimonial.date && (
+            <p className="text-xs text-muted-foreground">{testimonial.date}</p>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
 
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index)
-  }
+function MarqueeRow({
+  testimonials,
+  direction,
+}: {
+  testimonials: Testimonial[]
+  direction: "left" | "right"
+}) {
+  const trackRef = useRef<HTMLDivElement>(null)
+  const tweenRef = useRef<gsap.core.Tween | null>(null)
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+
+    // Wait for layout
+    const frame = requestAnimationFrame(() => {
+      const totalWidth = track.scrollWidth / 2
+
+      gsap.set(track, { x: direction === "left" ? 0 : -totalWidth })
+
+      tweenRef.current = gsap.to(track, {
+        x: direction === "left" ? -totalWidth : 0,
+        duration: totalWidth / 40,
+        ease: "none",
+        repeat: -1,
+      })
+    })
+
+    return () => {
+      cancelAnimationFrame(frame)
+      tweenRef.current?.kill()
+    }
+  }, [testimonials, direction])
+
+  const handleMouseEnter = () => tweenRef.current?.pause()
+  const handleMouseLeave = () => tweenRef.current?.resume()
 
   return (
-    <section id="testimonios" className="relative py-20 px-4 overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={circuitos}
-          alt="Electronic circuits background"
-          className="w-full h-full object-cover"
-        />
-        {/* Dark gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background/60" />
+    <div
+      className="overflow-hidden"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div ref={trackRef} className="flex gap-5 w-max">
+        {testimonials.map((t, i) => (
+          <TestimonialCard key={`a-${i}`} testimonial={t} />
+        ))}
+        {testimonials.map((t, i) => (
+          <TestimonialCard key={`b-${i}`} testimonial={t} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
+  const mid = Math.ceil(testimonials.length / 2)
+  const row1 = testimonials.slice(0, mid)
+  const row2 = testimonials.slice(mid)
+
+  return (
+    <section id="testimonios" className="py-20 overflow-hidden">
+      <div className="container mx-auto px-4 mb-12">
+        <div className="text-center space-y-3">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium border border-primary/20">
+            Testimonios
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold">
+            Lo que dicen nuestros{" "}
+            <span className="text-primary">Clientes</span>
+          </h2>
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            Reviews reales de Google Maps de clientes que confiaron en nuestro
+            servicio.
+          </p>
+        </div>
       </div>
 
-      {/* Content */}
-      <div className="container mx-auto relative z-10">
-        <div className="text-center mb-16 space-y-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-balance">
-            Lo que dicen nuestros <span className="text-primary">Clientes</span>
-          </h2>
-        </div>
-
-        <div className="max-w-4xl mx-auto relative">
-          {/* Slider Container */}
-          <div className="overflow-hidden">
-            <div
-              className="flex transition-transform duration-500 ease-in-out"
-              style={{ transform: `translateX(-${currentIndex * 100}%)` }}
-            >
-              {testimonials.map((testimonial, index) => (
-                <div key={index} className="w-full flex-shrink-0 px-4">
-                  <Card className="bg-card/50 backdrop-blur">
-                    <CardContent className="p-8 space-y-6">
-                      <div className="flex gap-1 justify-center">
-                        {[...Array(testimonial.rating)].map((_, i) => (
-                          <Star key={i} className="h-6 w-6 fill-accent text-accent" />
-                        ))}
-                      </div>
-                      <p className="text-lg text-muted-foreground leading-relaxed text-pretty text-center">
-                        "{testimonial.comment}"
-                      </p>
-                      <div className="pt-4 border-t border-border">
-                        <p className="font-semibold text-center text-xl">{testimonial.name}</p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Navigation Buttons */}
-          <Button
-            variant="outline"
-            size="icon"
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-20 bg-background/80 backdrop-blur hover:bg-primary/20"
-            onClick={goToPrevious}
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-20 bg-background/80 backdrop-blur hover:bg-primary/20"
-            onClick={goToNext}
-          >
-            <ChevronRight className="h-6 w-6" />
-          </Button>
-
-          {/* Dots Indicators */}
-          <div className="flex justify-center gap-2 mt-8">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentIndex
-                    ? "bg-primary w-8"
-                    : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
-                }`}
-                aria-label={`Go to testimonial ${index + 1}`}
-              />
-            ))}
-          </div>
-        </div>
+      <div className="space-y-5">
+        <MarqueeRow testimonials={row1} direction="left" />
+        {row2.length > 0 && (
+          <MarqueeRow testimonials={row2} direction="right" />
+        )}
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { useInView } from "@/hooks/useInView";
 
 const services = [
   {
@@ -39,11 +40,55 @@ const services = [
   },
 ];
 
+function ServiceCard({ service, index }: { service: typeof services[number]; index: number }) {
+  const { ref, isVisible } = useInView<HTMLDivElement>();
+
+  return (
+    <div
+      ref={ref}
+      className="transition-all duration-700 ease-out"
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? "translateY(0)" : "translateY(40px)",
+        transitionDelay: `${index * 100}ms`,
+      }}
+    >
+      <Card
+        className="
+          group h-full
+          bg-card/50 backdrop-blur
+          border border-border/40
+
+          border-[rgba(170,57,211,0.8)]
+          shadow-[0_0_25px_6px_rgba(170,57,211,0.35)]
+
+          transition-all duration-300
+
+          md:border-border/40
+          md:shadow-none
+          md:hover:border-[rgba(170,57,211,0.8)]
+          md:hover:shadow-[0_0_25px_6px_rgba(170,57,211,0.35)]
+        "
+      >
+        <CardContent className="p-6 space-y-4">
+          <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+            <span className="text-3xl">{service.emoji}</span>
+          </div>
+          <h3 className="text-xl font-semibold">{service.title}</h3>
+          <p className="text-muted-foreground text-pretty leading-relaxed">
+            {service.description}
+          </p>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 export default function ServicesSection() {
   return (
     <section
       id="servicios"
-      className="py-20 px-4 bg-card/80" /* style={{ backgroundColor: "#09073B" }} */
+      className="py-20 px-4 bg-card/80"
     >
       <div className="container mx-auto">
         <div className="text-center mb-16 space-y-4">
@@ -56,34 +101,7 @@ export default function ServicesSection() {
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
-            <Card
-              key={index}
-              className="
-    group
-    bg-card/50 backdrop-blur
-    border border-border/40
-
-    border-[rgba(170,57,211,0.8)]
-    shadow-[0_0_25px_6px_rgba(170,57,211,0.35)]
-
-    transition-all duration-300
-
-    md:border-border/40
-    md:shadow-none
-    md:hover:border-[rgba(170,57,211,0.8)]
-    md:hover:shadow-[0_0_25px_6px_rgba(170,57,211,0.35)]
-  "
-            >
-              <CardContent className="p-6 space-y-4">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <span className="text-3xl">{service.emoji}</span>
-                </div>
-                <h3 className="text-xl font-semibold">{service.title}</h3>
-                <p className="text-muted-foreground text-pretty leading-relaxed">
-                  {service.description}
-                </p>
-              </CardContent>
-            </Card>
+            <ServiceCard key={index} service={service} index={index} />
           ))}
         </div>
       </div>

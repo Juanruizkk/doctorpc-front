@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { MessageCircle, Menu, X } from "lucide-react"
 import logo from "@/assets/logo_doctor_pc.png"
@@ -9,12 +9,19 @@ interface HeaderProps {
 
 export default function Header({ whatsappLink }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   const menuItems = [
     { href: "#inicio", label: "Inicio" },
     { href: "#sobre-mi", label: "Sobre Mí" },
     { href: "#servicios", label: "Servicios" },
-    { href: "#productos", label: "Productos" },
+    { href: "#mis-trabajos", label: "Mis Trabajos" },
     { href: "#testimonios", label: "Testimonios" },
     { href: "#contacto", label: "Contacto" },
   ]
@@ -24,7 +31,13 @@ export default function Header({ whatsappLink }: HeaderProps) {
   }
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-primary/20">
+    <header
+      className={`fixed top-0 w-full z-50 transition-all duration-300 border-b border-primary/20 ${
+        scrolled
+          ? "bg-background/70 backdrop-blur-xl shadow-lg shadow-black/20"
+          : "bg-background/80 backdrop-blur-md"
+      }`}
+    >
       <div className="container mx-auto px-4 py-4">
         <nav className="flex items-center justify-between">
           {/* Logo */}
