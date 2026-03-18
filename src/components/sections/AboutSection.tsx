@@ -1,6 +1,7 @@
 import sobre_mi_foto from "@/assets/foto_yo.jpeg";
 import { AnimatedNumber } from "../ui/AnimatedNumber";
 export default function AboutSection() {
+  
   return (
     <section id="sobre-mi" className="py-20 px-4 bg-card">
       <div className="container mx-auto">

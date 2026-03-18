@@ -1,28 +1,86 @@
+import { useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { MessageCircle } from "lucide-react"
 import pc_gamer from "@/assets/pc_GAMER.jpg"
-import circuitos from "@/assets/blue_circuit2.png"
+
 interface HeroSectionProps {
   whatsappLink: (message: string) => string
 }
 
 export default function HeroSection({ whatsappLink }: HeroSectionProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
+
+    const resizeCanvas = () => {
+      canvas.width = canvas.offsetWidth
+      canvas.height = canvas.offsetHeight
+    }
+    resizeCanvas()
+
+    const letters = "01"
+    const fontSize = 14
+    const colors = ["#4689da", "#6a5acd", "#aa39d3"] // blue → violet → purple
+    let columns = Math.floor(canvas.width / fontSize)
+    let drops = Array(columns).fill(1)
+    // Assign a random color to each column
+    let columnColors = Array.from({ length: columns }, () =>
+      colors[Math.floor(Math.random() * colors.length)]
+    )
+
+    function draw() {
+      if (!ctx || !canvas) return
+
+      ctx.fillStyle = "rgba(0, 2, 20, 0.05)"
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+
+      ctx.font = fontSize + "px monospace"
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)]
+        ctx.fillStyle = columnColors[i]
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize)
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0
+          columnColors[i] = colors[Math.floor(Math.random() * colors.length)]
+        }
+
+        drops[i]++
+      }
+    }
+
+    const interval = setInterval(draw, 33)
+
+    const handleResize = () => {
+      resizeCanvas()
+      columns = Math.floor(canvas.width / fontSize)
+      drops = Array(columns).fill(1)
+      columnColors = Array.from({ length: columns }, () =>
+        colors[Math.floor(Math.random() * colors.length)]
+      )
+    }
+    window.addEventListener("resize", handleResize)
+
+    return () => {
+      clearInterval(interval)
+      window.removeEventListener("resize", handleResize)
+    }
+  }, [])
+
   return (
     <section id="inicio" className="relative pt-32 pb-20 px-4 overflow-hidden">
-      {/* Background Image */}
+      {/* Matrix Rain Background */}
       <div className="absolute inset-0 z-0">
-
-
-        <img
-          src={circuitos}
-          alt="Electronic circuits background"
-          className="w-full h-full object-cover"
-        />
-
-
+        <canvas ref={canvasRef} className="w-full h-full" />
         {/* Dark gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/90 to-background/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/60 to-background/10" />
       </div>
 
       {/* Content */}
