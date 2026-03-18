@@ -147,3 +147,11 @@
 animation: coin 0.9s cubic-bezier(.4,.2,.2,1) forwards;
   transform-style: preserve-3d;
 }
+
+/* Gradient text: blue → violet */
+.gradient-text {
+  background: linear-gradient(to right, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useRef } from "react"
 import { Play, X } from "lucide-react"
 
 import pc1 from "@/assets/videos/pc1.mp4"
@@ -23,6 +23,62 @@ const videos = [
   { src: pc9, title: "Build #9" },
 ]
 
+function VideoCard({ src, title, onClick }: { src: string; title: string; onClick: () => void }) {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const captured = useRef(false)
+
+  const handleLoadedMetadata = () => {
+    const video = videoRef.current
+    if (!video || captured.current) return
+    video.currentTime = 1
+  }
+
+  const handleSeeked = () => {
+    const video = videoRef.current
+    if (!video || captured.current) return
+    captured.current = true
+    const canvas = document.createElement("canvas")
+    canvas.width = video.videoWidth
+    canvas.height = video.videoHeight
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+    video.poster = canvas.toDataURL("image/jpeg")
+    video.currentTime = 0
+  }
+
+  return (
+    <div
+      className="group relative rounded-lg overflow-hidden bg-card border border-border cursor-pointer hover:border-primary/50 transition-colors"
+      onClick={onClick}
+    >
+      <video
+        ref={videoRef}
+        src={src}
+        muted
+        playsInline
+        preload="metadata"
+        className="w-full h-full object-cover"
+        onLoadedMetadata={handleLoadedMetadata}
+        onSeeked={handleSeeked}
+        onMouseEnter={(e) => e.currentTarget.play()}
+        onMouseLeave={(e) => {
+          e.currentTarget.pause()
+          e.currentTarget.currentTime = 0
+        }}
+      />
+      <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+        <div className="w-12 h-12 rounded-full border border-white/40 backdrop-blur-sm bg-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+          <Play className="h-5 w-5 text-white ml-0.5" />
+        </div>
+      </div>
+      <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+        <p className="text-sm font-medium">{title}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function MyWorksSection() {
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null)
 
@@ -31,7 +87,7 @@ export default function MyWorksSection() {
       <div className="container mx-auto">
         <div className="text-center space-y-4 mb-12">
           <h2 className="text-4xl md:text-5xl font-bold">
-            Mis <span className="text-primary">Trabajos</span>
+            Mis <span className="gradient-text">Trabajos</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
             Algunos de los armados y setups que pasaron por mis manos. Cada PC es única y está pensada para rendir al máximo.
@@ -40,32 +96,12 @@ export default function MyWorksSection() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 md:gap-4 max-h-[100vh] auto-rows-fr">
           {videos.map((video, index) => (
-            <div
+            <VideoCard
               key={index}
-              className="group relative rounded-lg overflow-hidden bg-card border border-border cursor-pointer hover:border-primary/50 transition-colors"
+              src={video.src}
+              title={video.title}
               onClick={() => setSelectedVideo(video.src)}
-            >
-              <video
-                src={video.src}
-                muted
-                playsInline
-                preload="metadata"
-                className="w-full h-full object-cover"
-                onMouseEnter={(e) => e.currentTarget.play()}
-                onMouseLeave={(e) => {
-                  e.currentTarget.pause()
-                  e.currentTarget.currentTime = 0
-                }}
-              />
-              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                <div className="w-14 h-14 rounded-full bg-primary/80 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <Play className="h-7 w-7 text-white ml-1" />
-                </div>
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-                <p className="text-sm font-medium">{video.title}</p>
-              </div>
-            </div>
+            />
           ))}
         </div>
       </div>

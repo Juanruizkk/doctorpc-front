@@ -22,7 +22,7 @@ export default function AboutSection() {
             <div className="space-y-6">
               <h2 className="text-4xl md:text-5xl font-bold text-balance">
                 Guillermo Casasola -{" "}
-                <span className="text-primary">DOCTOR PC</span>
+                <span className="gradient-text">DOCTOR PC</span>
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
                 Soy técnico especializado en PC Gamer con más de 15 años de
